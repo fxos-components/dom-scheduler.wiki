@@ -29,18 +29,18 @@ It should contain:
 
 For performance reasons it's important to be mindful of useless `TextNodes` that might be created as part of the template, hence the weird line returns.
 
-## Edit mode
+### Edit mode
 ```javascript
 list.toggleEditMode()
 ```
 This method returns a promise, fulfilled once the transition is done.
 
-## Notifying of new content insertion
+### Notifying of new content insertion
 ```javascript
 list.insertedAtIndex(0);
 ```
 
-## Scrolling
+### Scrolling
 ```javascript
 list.scrollTop
 ```
