@@ -3,6 +3,10 @@
 The ScheduledList is a virtual list implementation based on the DomScheduler.
 It currently lives in `lib/scheduled-list.js`.
 
+The content of the list comes from a `DataSource` that needs to implement the API described 
+below. When the content is edited from the list "Edit mode", the list will trigger calls to the source itself.
+But there's no observation going on so if the content changes for other reasons the list needs to be made aware of that.
+
 ## List API
 ### Constructor
 ```javascript
