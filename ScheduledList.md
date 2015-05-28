@@ -57,4 +57,42 @@ list.updateListHeight()
 Can be called if the number of items in the list has changed, it'll return a scheduler promise fulfilled after the mutation is executed. This will also cause the scrollbar to flash.
 
 ## Data Source API
-TODO
+```javascript
+populateItem: function(item, i)
+```
+* `item` is a DOM node formatted like the template
+* `i` is the index of the record
+
+```javascript
+indexAtPosition: function(pos)
+```
+Should return the record index that needs to be displayed at the `pos` position.
+
+```javascript
+positionForIndex: function()
+```
+The oposite :)
+
+```javascript
+fullLength: function()
+```
+The total number of items in the list.
+
+```javascript
+itemHeight: function()
+```
+The height of an item in the list, in pixels. Should match the height of the template.
+
+```javascript
+fullHeight: function()
+```
+The total height of the list in pixels.
+
+### Edition support
+```javascript
+insertAtIndex: function(index, record)
+
+replaceAtIndex: function(index, record)
+
+removeAtIndex: function(index)
+```
