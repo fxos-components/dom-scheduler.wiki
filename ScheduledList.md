@@ -2,3 +2,59 @@
 
 The ScheduledList is a virtual list implementation based on the DomScheduler.
 It currently lives in `lib/scheduled-list.js`.
+
+## List API
+### Constructor
+```javascript
+new ScheduledList(container, source, scheduler);
+```
+
+#### Container
+Here's a container example
+```html
+    <section>
+      <ul>
+        <li
+          ><h3> </h3
+          ><p> </p
+          ><div class="overlay"
+            ><div class="cursor">↕︎</div></div
+          ></li>
+      </ul>
+    </section>
+```
+It should contain:
+* An `ul` element where the list will be rendered, the `height` of this element will be set to the full height of the list so the container should `overflow:scroll`
+* A `template`, which is the DOM node that will be duplicated for every item in the list.
+
+For performance reasons it's important to be mindful of useless `TextNodes` that might be created as part of the template, hence the weird line returns.
+
+## Edit mode
+```javascript
+list.toggleEditMode()
+```
+This method returns a promise, fulfilled once the transition is done.
+
+## Notifying of new content insertion
+```javascript
+list.insertedAtIndex(0);
+```
+
+## Scrolling
+```javascript
+list.scrollTop
+```
+Will give you the *cached* scroll top position (not causing a reflow).
+
+```javascript
+list.scrollInstantly(by)
+```
+Will do as it says.
+
+```javascript
+list.updateListHeight()
+```
+Can be called if the number of items in the list has changed, it'll return a scheduler promise fulfilled after the mutation is executed. This will also cause the scrollbar to flash.
+
+## Data Source API
+TODO
