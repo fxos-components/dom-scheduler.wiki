@@ -61,12 +61,18 @@ list.updateListHeight()
 Can be called if the number of items in the list has changed, it'll return a scheduler promise fulfilled after the mutation is executed. This will also cause the scrollbar to flash.
 
 ## Data Source API
+### Filling up the list items
 ```javascript
 populateItem: function(item, i)
 ```
 * `item` is a DOM node formatted like the template
 * `i` is the index of the record
 
+#### What if the content is not ready? (async fetch...)
+`populateItem` should return a `boolean` indicating if the item was indeed populated or not.
+If not, the list will toggle a "placeholder" class on the item and call `populateItem` again once the scrolling slows down if the item is still part of the viewport.
+
+### Geometry
 ```javascript
 indexAtPosition: function(pos)
 ```
