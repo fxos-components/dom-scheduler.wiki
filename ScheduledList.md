@@ -72,6 +72,12 @@ populateItem: function(item, i)
 `populateItem` should return a `boolean` indicating if the item was indeed populated or not.
 If not, the list will toggle a "placeholder" class on the item and call `populateItem` again once the scrolling slows down if the item is still part of the viewport.
 
+### Accessing raw content
+```
+getRecortAd: function(i)
+```
+Returns the raw data for this item.
+
 ### Geometry
 ```javascript
 indexAtPosition: function(pos)
