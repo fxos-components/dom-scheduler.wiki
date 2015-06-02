@@ -43,6 +43,12 @@ This method returns a promise, fulfilled once the transition is done.
 ```javascript
 list.insertedAtIndex(0);
 ```
+To insert with a nice transition.
+
+```javascript
+list.reloadData()
+```
+For bigger, instantaneous changes.
 
 ### Scrolling
 ```javascript
