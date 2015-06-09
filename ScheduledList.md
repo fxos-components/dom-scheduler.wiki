@@ -78,6 +78,14 @@ populateItem: function(item, i)
 `populateItem` should return a `boolean` indicating if the item was indeed populated or not.
 If not, the list will toggle a "placeholder" class on the item and call `populateItem` again once the scrolling slows down if the item is still part of the viewport.
 
+This should enable the data source to work with a shallow array of content with the correct size, then populate/cleanup the array as the list is scrolled.
+eg.
+* Loading 250 items at first
+* Them loading 250 more once it was asked to populate item 125
+* and so on...
+
+TBD: we might want to give the data source more information about the viewport window.
+
 ### Accessing raw content
 ```
 getRecortAd: function(i)
