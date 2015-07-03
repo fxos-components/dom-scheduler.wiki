@@ -75,8 +75,8 @@ populateItem: function(item, i)
 * `i` is the index of the record
 
 #### What if the content is not ready? (async fetch...)
-`populateItem` should return a `boolean` indicating if the item was indeed populated or not.
-If not, the list will toggle a "placeholder" class on the item and call `populateItem` again once the scrolling slows down if the item is still part of the viewport.
+When the content is not ready, `populateItem` should return a `Promise` resolved once the content has been fetched by the DataSource.
+The list will toggle a `populated` dataset on the item to style the "empty" cell, and call `populateItem` again once the promise resolves if the item is still in the viewport.
 
 This should enable the data source to work with a shallow array of content with the correct size, then populate/cleanup the array as the list is scrolled.
 eg.
