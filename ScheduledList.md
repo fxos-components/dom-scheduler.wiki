@@ -86,6 +86,34 @@ eg.
 
 TBD: we might want to give the data source more information about the viewport window.
 
+### Working with sections / headers
+```
+getSections: function()
+```
+Returns an array of the section names (keys).
+_Should return only 1 section if you don't want to use headers._
+
+```
+sectionHeaderHeight: function()
+```
+Returns the height in pixel of a header title.
+_Should return 0 if you don't want to use headers._
+
+```
+fullSectionHeight: function(key)
+```
+Returns the height in pixel of the _content_ of the sections.
+
+```
+fullSectionLength: function(key)
+```
+Returns the number of items in the section.
+
+```
+getSectionFor: function(index)
+```
+Returns the section name for the item at index `index`.
+
 ### Accessing raw content
 ```
 getRecortAd: function(i)
@@ -120,8 +148,12 @@ The total height of the list in pixels.
 
 ### Edition support
 ```javascript
-insertAtIndex: function(index, record)
+insertAtIndex: function(index, record, sectionHint)
+```
+_The sectionHint is only needed when inserting at the very beginning or end of a section._
 
+
+```
 replaceAtIndex: function(index, record)
 
 removeAtIndex: function(index)
