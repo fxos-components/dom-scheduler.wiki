@@ -1,3 +1,1 @@
-Welcome to the dom-scheduler wiki!
-
-* [[ScheduledList]]
+The list moved to https://github.com/gaia-components/fast-list
